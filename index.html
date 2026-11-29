@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f6ee">
+  <title>Platform Change · East Croydon to London Victoria</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="journey.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a href="#choices" class="skip">Skip to train choices</a>
+  <div class="page">
+    <header class="mast">
+      <div class="identity"><span class="mark" aria-hidden="true"><i></i><i></i></span>Platform Change</div>
+      <div class="context"><span>Timetable demo</span><b class="clock"><i aria-hidden="true"></i>18:24</b></div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="destination">
+        <div class="hero-art"></div>
+        <div class="hero-copy">
+          <div class="incident"><span id="hero-icon" aria-hidden="true">!</span><b id="hero-label">Missed connection</b></div>
+          <h1 id="destination">London Victoria</h1>
+          <p id="hero-detail">Your 18:20 train has left.<br>You’re at <strong>East Croydon</strong>, platform <strong>1</strong>.</p>
+        </div>
+      </section>
+
+      <div class="desk">
+        <div class="main-column">
+          <section id="choices" aria-labelledby="departures-title" tabindex="-1">
+            <div class="section-heading">
+              <h2 id="departures-title" tabindex="-1">Next departures</h2>
+              <label class="toggle"><input id="step-free" type="checkbox"><span class="track" aria-hidden="true"></span>Step-free transfer</label>
+            </div>
+            <p class="column-hints" aria-hidden="true"><span>Depart → Arrive</span><span>Platform</span><span>Time to spare</span></p>
+            <fieldset id="routes"><legend class="sr">Choose a train to London Victoria</legend></fieldset>
+            <p id="message" class="notice" role="status" aria-live="polite" aria-atomic="true"></p>
+            <button id="cancel" class="link-button" hidden>Keep saved plan</button>
+          </section>
+
+          <section id="saved-view" aria-labelledby="saved-heading" hidden>
+            <div class="section-heading"><h2 id="saved-heading" tabindex="-1">Your next steps</h2><span class="saved-mark">Plan saved</span></div>
+            <ol id="steps" class="steps"></ol>
+            <p id="storage-note" class="storage-note"></p>
+            <button id="undo" class="link-button">Undo save</button>
+          </section>
+        </div>
+
+        <aside class="ticket" aria-labelledby="plan-title">
+          <div class="ticket-top"><h2 id="plan-title">Transfer plan</h2><span id="ticket-state">Preview</span></div>
+          <div class="ticket-route">
+            <div><b>ECR</b><span>East Croydon</span></div>
+            <div class="route-line" aria-hidden="true"><i></i></div>
+            <div><b>VIC</b><span>London Victoria</span></div>
+          </div>
+          <div class="tear" aria-hidden="true"></div>
+          <div class="ticket-body">
+            <div class="ticket-times"><div><span>Depart</span><strong id="ticket-depart"></strong></div><div><span>Arrive</span><strong id="ticket-arrive"></strong></div></div>
+            <div class="boarding"><b id="platform-number" aria-hidden="true"></b><div><strong id="ticket-platform"></strong><span id="ticket-walk"></span></div></div>
+            <button id="save" class="primary"><b id="save-label">Save plan in this tab</b><span aria-hidden="true">→</span></button>
+            <button id="change" class="primary" hidden>Change train<span aria-hidden="true">→</span></button>
+          </div>
+        </aside>
+      </div>
+      <noscript>Enable JavaScript to compare the three sample trains.</noscript>
+    </main>
+
+    <footer><span>Sample timetable and walking times.</span><a href="https://github.com/kim2choi/platform-change#design-notes">Design notes <span aria-hidden="true">↗</span></a></footer>
+  </div>
+</body>
+</html>
