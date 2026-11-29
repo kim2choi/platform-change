@@ -34,6 +34,8 @@
       <span class="platform"><b>${train.platform}</b><small id="walk-${train.id}"></small></span>
       <span id="spare-${train.id}" class="spare"></span><span class="radio" aria-hidden="true"></span>`;
     const input = label.querySelector('input');
+    // Clicking the automatically selected train confirms it, even when "change" does not fire.
+    input.addEventListener('click', () => { preferred = train.id; });
     input.addEventListener('change', () => {
       selected = train.id;
       preferred = selected;
